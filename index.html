@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>히포케이메논 첫걸음</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        :root {
+            --toss-blue: #3182F6;
+            --text-black: #191F28;
+            --text-darkgray: #333D4B;
+            --text-gray: #4E5968;
+            --text-lightgray: #8B95A1;
+            --bg-body: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --border-color: #F2F4F6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            color: var(--text-black);
+            background-color: var(--bg-body);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* GNB (상단 네비게이션 바) */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 20px; font-weight: 700; color: var(--text-black); text-decoration: none; }
+        .gnb-menu { display: flex; gap: 24px; font-size: 15px; font-weight: 600; color: var(--text-gray); }
+        .gnb-menu span { cursor: pointer; transition: color 0.2s; }
+        .gnb-menu span:hover { color: var(--text-black); }
+
+        /* 메인 컨테이너 */
+        main {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        /* 히어로 타이틀 */
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 48px;
+            line-height: 1.3;
+        }
+
+        /* 카테고리 탭 (토스 스타일) */
+        .category-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 40px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+        .category-tabs::-webkit-scrollbar { display: none; }
+        .tab {
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-gray);
+            background-color: #F2F4F6;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .tab.active {
+            background-color: var(--text-darkgray);
+            color: white;
+        }
+        .tab:hover:not(.active) { background-color: #E5E8EB; }
+
+        /* 카드 그리드 레이아웃 */
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px 24px;
+        }
+
+        /* 가장 큰 메인 아티클 (웹툰 배치) */
+        .featured-article {
+            grid-column: 1 / -1; /* 전체 너비 차지 */
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+        .featured-article .img-wrapper {
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            background-color: #F2F4F6;
+        }
+        .featured-article img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .featured-article:hover img { transform: scale(1.02); }
+        .featured-article .content h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+        .featured-article .content p { font-size: 17px; color: var(--text-gray); }
+
+        /* 일반 카드 아티클 */
+        .article-card {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .article-card .img-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: 16px;
+            background-color: #F2F4F6;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        .article-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .article-card:hover img { transform: scale(1.03); }
+        .article-card h3 { font-size: 20px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+        .article-card p { font-size: 15px; color: var(--text-gray); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+        /* 모바일 반응형 */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 36px; margin-bottom: 32px; }
+            .article-grid { grid-template-columns: 1fr; gap: 32px; }
+            .featured-article .content h2 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">히포케이메논 채용</a>
+        <div class="gnb-menu">
+            <span>프리보딩</span>
+            <span>팀 소개</span>
+        </div>
+    </header>
+
+    <main>
+        <h1 class="hero-title">히포케이메논의<br>일과 삶에 대한 이야기</h1>
+
+        <div class="category-tabs">
+            <div class="tab active">전체</div>
+            <div class="tab">첫출근 가이드</div>
+            <div class="tab">체크리스트</div>
+            <div class="tab">조직문화</div>
+        </div>
+
+        <div class="article-grid">
+            <article class="featured-article">
+                <div class="img-wrapper">
+                    <img src="https://res.cloudinary.com/dpvcmcpc2/image/upload/v1774579090/%ED%9E%88%ED%8F%AC_%EC%B2%AB%EC%B6%9C%EA%B7%BC-001_3_upbf1v.png" alt="히포케이메논 첫출근 웹툰">
+                </div>
+                <div class="content">
+                    <h2>신규 입사자 첫 출근 엿보기</h2>
+                    <p>긴장 반 기대 반, 히포케이메논에서의 첫날은 어떤 모습일까요? 웹툰으로 가볍게 만나보세요.</p>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <div class="img-wrapper">🎒</div>
+                <h3>첫 출근 준비물, 이것만 챙기세요</h3>
+                <p>가벼운 마음가짐과 본인을 증명할 수 있는 신분증 하나면 충분합니다. 나머지는 저희가 다 준비해 두었어요.</p>
+            </article>
+
+            <article class="article-card">
+                <div class="img-wrapper">☕</div>
+                <h3>첫날 일정 미리보기</h3>
+                <p>오전 10시 출근부터 웰컴 티타임, 장비 세팅, 그리고 든든한 점심 식사까지 첫날의 흐름을 알려드려요.</p>
+            </article>
+
+            <article class="article-card">
+                <div class="img-wrapper">💻</div>
+                <h3>사내 계정 및 장비 세팅 가이드</h3>
+                <p>원활한 업무 적응을 위해 Slack, 이메일 계정 생성 방법과 지원되는 장비 목록을 확인해 보세요.</p>
+            </article>
+        </div>
+    </main>
+
+</body>
+</html>
